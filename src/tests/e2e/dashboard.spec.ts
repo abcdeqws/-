@@ -3,15 +3,15 @@ import { expect, test } from '@playwright/test'
 test('dashboard page renders correctly', async ({ page }) => {
   await page.goto('/')
 
-  await expect(page).toHaveTitle(/如意数据大屏 RuyiBigScreen/)
+  await expect(page).toHaveTitle(/数据中心运行监控大屏/)
 
   const title = page.getByTestId('screen-title')
   await expect(title).toBeVisible()
-  await expect(title).toContainText('如意数据大屏 RuyiBigScreen')
+  await expect(title).toContainText('数据中心运行监控大屏')
 
-  const metricCard = page.getByTestId('metric-visits')
+  const metricCard = page.getByTestId('metric-hosts')
   await expect(metricCard).toBeVisible({ timeout: 15000 })
-  await expect(metricCard).toContainText('今日访问量')
+  await expect(metricCard).toContainText('监控主机数')
 
   const chart = page.getByTestId('line-trend-chart')
   await expect(chart).toBeVisible()

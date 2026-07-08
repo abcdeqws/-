@@ -50,32 +50,32 @@ onMounted(() => {
 
       <section class="dashboard__main">
         <div class="dashboard__column dashboard__column--left">
-          <BasePanel title="访问趋势">
+          <BasePanel title="CPU / 内存趋势">
             <LineTrendChart :data="trend" />
           </BasePanel>
-          <BasePanel title="分类占比">
+          <BasePanel title="机房主机分布">
             <PieStatusChart :data="categories" />
           </BasePanel>
         </div>
 
         <div class="dashboard__column dashboard__column--center">
-          <BasePanel title="全国态势总览">
+          <BasePanel title="机房运行态势">
             <MapOverviewChart :data="mapNodes" />
           </BasePanel>
         </div>
 
         <div class="dashboard__column dashboard__column--right">
-          <BasePanel title="城市排名">
+          <BasePanel title="CPU 使用率排名">
             <BarRankingChart :data="ranking" />
           </BasePanel>
-          <BasePanel title="系统能力雷达">
+          <BasePanel title="集群能力雷达">
             <RadarAbilityChart :indicators="radarIndicators" :series="radarSeries" />
           </BasePanel>
         </div>
       </section>
 
       <section class="dashboard__footer">
-        <BasePanel title="实时动态 / 告警列表">
+        <BasePanel title="监控告警 / 实时动态">
           <ul class="activity-list" data-testid="activity-list">
             <li
               v-for="item in activities"

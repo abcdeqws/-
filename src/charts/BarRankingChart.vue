@@ -26,7 +26,7 @@ function renderChart() {
     },
     yAxis: {
       type: 'category',
-      data: sorted.map((item) => item.city),
+      data: sorted.map((item) => item.name),
       axisLine: { lineStyle: { color: '#2a5f88' } },
       axisLabel: { color: '#c8efff' },
     },

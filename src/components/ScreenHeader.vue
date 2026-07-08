@@ -21,13 +21,13 @@ onBeforeUnmount(() => {
 <template>
   <header class="screen-header">
     <div class="screen-header__side screen-header__side--left">
-      <span class="screen-header__badge">OPEN SOURCE</span>
-      <span class="screen-header__desc">Teaching Dashboard Demo</span>
+      <span class="screen-header__badge">DATACENTER</span>
+      <span class="screen-header__desc">U20234250 大数据专题作业</span>
     </div>
 
     <div class="screen-header__center">
-      <h1 class="screen-header__title" data-testid="screen-title">如意数据大屏 RuyiBigScreen</h1>
-      <p class="screen-header__subtitle">Vue 3 · ECharts · Mock Data · Modular Architecture</p>
+      <h1 class="screen-header__title" data-testid="screen-title">数据中心运行监控大屏</h1>
+      <p class="screen-header__subtitle">MySQL · Vue 3 · ECharts · Tsar 监控数据</p>
     </div>
 
     <div class="screen-header__side screen-header__side--right">

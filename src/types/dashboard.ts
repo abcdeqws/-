@@ -9,8 +9,8 @@ export interface MetricItem {
 
 export interface TrendPoint {
   time: string
-  visits: number
-  orders: number
+  cpuUsage: number
+  memUsed: number
 }
 
 export interface CategoryItem {
@@ -19,7 +19,7 @@ export interface CategoryItem {
 }
 
 export interface RankingItem {
-  city: string
+  name: string
   value: number
 }
 

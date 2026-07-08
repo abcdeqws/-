@@ -25,7 +25,7 @@ describe('dashboardService', () => {
   it('returns summary metrics', async () => {
     const summary = await dashboardService.fetchDashboardSummary()
 
-    expect(summary.metrics[0]?.label).toBe('今日访问量')
+    expect(summary.metrics[0]?.label).toBe('监控主机数')
     expect(summary.updatedAt).toBeTruthy()
   })
 })

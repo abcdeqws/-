@@ -13,31 +13,31 @@ let chart: echarts.ECharts | null = null
 function renderChart() {
   if (!chart) return
 
-  const maxValue = Math.max(...props.data.map((item) => item.value[2]))
+  const maxValue = Math.max(...props.data.map((item) => item.value[2]), 1)
 
   chart.setOption({
     grid: { left: 20, right: 20, top: 30, bottom: 20 },
     tooltip: {
       trigger: 'item',
       formatter: (params: { name: string; value: [number, number, number] }) =>
-        `${params.name}<br/>活跃指数: ${params.value[2]}`,
+        `${params.name}<br/>平均CPU: ${params.value[2]}%`,
     },
     xAxis: {
       type: 'value',
-      min: 100,
-      max: 125,
+      min: 0,
+      max: 5,
       show: false,
     },
     yAxis: {
       type: 'value',
-      min: 18,
-      max: 42,
+      min: 0,
+      max: 5,
       show: false,
     },
     series: [
       {
         type: 'scatter',
-        symbolSize: (val: number[]) => 12 + (val[2] / maxValue) * 28,
+        symbolSize: (val: number[]) => 16 + (val[2] / maxValue) * 28,
         itemStyle: {
           color: new echarts.graphic.RadialGradient(0.4, 0.3, 1, [
             { offset: 0, color: '#00ffd0' },
@@ -59,7 +59,7 @@ function renderChart() {
       },
       {
         type: 'effectScatter',
-        symbolSize: (val: number[]) => 8 + (val[2] / maxValue) * 16,
+        symbolSize: (val: number[]) => 10 + (val[2] / maxValue) * 16,
         rippleEffect: { brushType: 'stroke', scale: 3 },
         itemStyle: {
           color: '#00c6ff',
@@ -89,7 +89,7 @@ function renderChart() {
         left: 'center',
         top: 24,
         style: {
-          text: '全国核心城市态势总览',
+          text: '机房运行态势总览',
           fill: '#8fe8ff',
           font: '14px sans-serif',
         },

@@ -1,81 +1,109 @@
-# 如意数据大屏 RuyiBigScreen
+# 数据中心运行监控大屏
 
-> 公开开源的教学型数据可视化大屏项目，帮助初学者从 0 到 1 学习如何制作数据可视化大屏。
+> 大数据专题作业2 — 基于 U20234250 四个 dat 文件，加工入库 MySQL 并实现 PC 端可视化大屏。
 
 ## 技术栈
 
-- Vue 3 + Vite + TypeScript
-- ECharts · Pinia · Axios
-- MSW（Mock Service Worker）
-- Vitest · Playwright
-- ESLint · Prettier · Stylelint
+**前端：** Vue 3 + Vite + TypeScript + ECharts + Pinia  
+**后端：** Python Flask + PyMySQL  
+**数据库：** MySQL 8.0（Docker 一键启动）
 
-## 功能特性
+## 数据说明
 
-- 1920×1080 大屏布局，自适应浏览器窗口缩放
-- 核心指标卡片、折线图、饼图、柱状图、雷达图、态势总览
-- 实时动态 / 告警列表
-- Mock 数据与真实 API 数据源可切换
-- 模块化目录结构，含日志、测试与代码质量工具链
+| 文件 | 对应表 | 说明 |
+|------|--------|------|
+| `host_detail.dat` | HOST_DETAIL | 20 台主机资产信息 |
+| `mod_detail.dat` | MOD_DETAIL | 53 个监控指标字典 |
+| `pref_tsar.dat` | PREF_TSAR | 性能时序数据（1小时/次） |
+| `disk_tsar.dat` | DISK_TSAR | 磁盘时序数据（5分钟/次） |
+
+ER 关系：`hostid` 关联主机表，`mod` 关联指标表（1:N）。
 
 ## 快速开始
 
+### 1. 启动 MySQL
+
 ```bash
-# 安装依赖
+docker compose up -d
+```
+
+等待约 30 秒后 MySQL 就绪（端口 3306，密码 `root123`）。
+
+### 2. 导入数据
+
+```bash
+cd backend
+pip install -r requirements.txt
+python import_data.py
+```
+
+### 3. 启动后端 API
+
+```bash
+python app.py
+# 服务地址 http://127.0.0.1:5000
+```
+
+### 4. 启动前端大屏
+
+```bash
 npm install
-
-# 启动开发服务（默认 http://localhost:5173）
 npm run dev
-
-# 生产构建
-npm run build
-
-# 预览构建产物
-npm run preview
+# 浏览器打开 http://localhost:5173
 ```
 
-## 环境变量
+### 使用真实 API
 
-| 变量 | 说明 | 默认值 |
-|------|------|--------|
-| `VITE_DATA_SOURCE` | 数据源模式：`mock` / `api` | `mock` |
-| `VITE_API_BASE_URL` | API 基础路径 | `/api` |
+修改 `.env.development`：
 
-## 常用命令
-
-```bash
-npm run lint        # ESLint + Stylelint
-npm run format      # Prettier 格式化
-npm run test        # Vitest 单元测试
-npm run test:e2e    # Playwright E2E 测试
-npm run verify      # lint + test + build + e2e
 ```
+VITE_DATA_SOURCE=api
+VITE_API_BASE_URL=/api
+```
+
+默认 `mock` 模式无需 MySQL 即可预览大屏。
+
+## 大屏功能
+
+- **核心指标**：监控主机数、平均 CPU、平均磁盘利用率、告警主机数
+- **CPU/内存趋势**：pref_tsar 按小时聚合
+- **机房分布**：A/B/C/D/E 机房主机占比
+- **CPU 排名**：各主机最新 CPU 使用率 Top 8
+- **集群雷达**：CPU / 内存 / 负载 / 网络 / 磁盘 / 进程六维评估
+- **机房态势**：各机房平均 CPU 散点图
+- **告警列表**：CPU ≥ 75% 或磁盘利用率 ≥ 90% 自动告警
 
 ## 项目结构
 
 ```
-src/
-  app/           # 应用入口
-  views/         # 页面视图
-  layouts/       # 布局组件
-  components/    # 通用组件
-  charts/        # ECharts 图表
-  services/      # 数据访问层
-  mocks/         # MSW Mock 数据
-  stores/        # Pinia 状态
-  utils/         # 工具函数
-  logs/          # 日志系统
-  types/         # TypeScript 类型
-  tests/         # 单元测试 & E2E
+├── data/                  # 四个原始 dat 文件
+├── backend/
+│   ├── schema.sql         # MySQL 建表脚本
+│   ├── import_data.py     # 数据导入
+│   ├── dashboard_queries.py
+│   └── app.py             # Flask API
+├── src/                   # Vue 前端
+├── docker-compose.yml     # MySQL 容器
+└── README.md
 ```
 
-## 数据源切换
+## API 接口
 
-当前默认使用 MSW Mock 数据。切换至真实 API 时：
+| 路径 | 说明 |
+|------|------|
+| `GET /api/dashboard/all` | 大屏全部数据 |
+| `GET /api/dashboard/summary` | 核心指标 |
+| `GET /api/dashboard/trend` | CPU/内存趋势 |
+| `GET /api/dashboard/categories` | 机房分布 |
+| `GET /api/dashboard/ranking` | CPU 排名 |
+| `GET /api/dashboard/radar` | 雷达图 |
+| `GET /api/dashboard/activities` | 告警列表 |
+| `GET /api/dashboard/map` | 机房态势 |
+| `GET /api/health` | 健康检查 |
 
-1. 设置 `VITE_DATA_SOURCE=api`
-2. 配置 `VITE_API_BASE_URL` 指向后端地址
-3. 确保后端实现 `/dashboard/*` 接口（参见 `src/mocks/handlers.ts`）
+## Git 仓库
+
+https://github.com/abcdeqws/-.git
 
 ## License
 

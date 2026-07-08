@@ -17,7 +17,7 @@ function renderChart() {
     grid: { left: 40, right: 20, top: 30, bottom: 30 },
     tooltip: { trigger: 'axis' },
     legend: {
-      data: ['访问量', '订单数'],
+      data: ['CPU使用率', '内存占用(MB)'],
       textStyle: { color: '#8fb6d9' },
       top: 0,
     },
@@ -35,7 +35,7 @@ function renderChart() {
     },
     series: [
       {
-        name: '访问量',
+        name: 'CPU使用率',
         type: 'line',
         smooth: true,
         symbol: 'circle',
@@ -48,17 +48,17 @@ function renderChart() {
             { offset: 1, color: 'rgba(0, 198, 255, 0.02)' },
           ]),
         },
-        data: props.data.map((item) => item.visits),
+        data: props.data.map((item) => item.cpuUsage),
       },
       {
-        name: '订单数',
+        name: '内存占用(MB)',
         type: 'line',
         smooth: true,
         symbol: 'circle',
         symbolSize: 6,
         lineStyle: { width: 2, color: '#00ffd0' },
         itemStyle: { color: '#00ffd0' },
-        data: props.data.map((item) => item.orders),
+        data: props.data.map((item) => item.memUsed),
       },
     ],
   })

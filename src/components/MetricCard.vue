@@ -60,6 +60,18 @@ const iconClass = computed(() => `metric-card__icon--${props.metric.icon}`)
   border: 2px solid rgb(255 255 255 / 70%);
 }
 
+.metric-card__icon--cpu {
+  background: linear-gradient(135deg, #00ffd0, #00a8ff);
+}
+
+.metric-card__icon--disk {
+  background: linear-gradient(135deg, #7c5cff, #00c6ff);
+}
+
+.metric-card__icon--hosts {
+  background: linear-gradient(135deg, #00c6ff, #0078ff);
+}
+
 .metric-card__icon--orders {
   background: linear-gradient(135deg, #00ffd0, #00a8ff);
 }
