@@ -23,13 +23,22 @@ def init_schema() -> None:
     schema_path = Path(__file__).resolve().parent / 'schema.sql'
     sql_text = schema_path.read_text(encoding='utf-8')
 
+    statements = []
+    current = []
+    for line in sql_text.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith('--'):
+            continue
+        current.append(line)
+        if stripped.endswith(';'):
+            statements.append('\n'.join(current))
+            current = []
+
     conn = get_connection(database=None)
     try:
         with conn.cursor() as cur:
-            for statement in sql_text.split(';'):
-                stmt = statement.strip()
-                if stmt:
-                    cur.execute(stmt)
+            for stmt in statements:
+                cur.execute(stmt)
         conn.commit()
         print('[OK] 数据库结构初始化完成')
     finally:
@@ -59,7 +68,7 @@ def import_mods(cur) -> None:
     cur.execute('DELETE FROM mod_detail')
     batch_insert(
         cur,
-        'INSERT INTO mod_detail (mod, type, `desc`, unit, tag) VALUES (%s,%s,%s,%s,%s)',
+        'INSERT INTO mod_detail (`mod`, `type`, `desc`, unit, tag) VALUES (%s,%s,%s,%s,%s)',
         data,
     )
     print(f'[OK] mod_detail: {len(data)} 行')
@@ -71,7 +80,7 @@ def import_tsar(cur, table: str, path: Path) -> None:
     cur.execute(f'DELETE FROM {table}')
     batch_insert(
         cur,
-        f'INSERT INTO {table} (ts, hostid, type, mod, value, tag) VALUES (%s,%s,%s,%s,%s,%s)',
+        f'INSERT INTO {table} (ts, hostid, `type`, `mod`, `value`, tag) VALUES (%s,%s,%s,%s,%s,%s)',
         data,
     )
     print(f'[OK] {table}: {len(data)} 行')

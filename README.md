@@ -6,7 +6,7 @@
 
 **前端：** Vue 3 + Vite + TypeScript + ECharts + Pinia  
 **后端：** Python Flask + PyMySQL  
-**数据库：** MySQL 8.0（Docker 一键启动）
+**数据库：** MySQL 8.0（本地 3307 端口实例）
 
 ## 数据说明
 
@@ -21,35 +21,46 @@ ER 关系：`hostid` 关联主机表，`mod` 关联指标表（1:N）。
 
 ## 快速开始
 
-### 1. 启动 MySQL
+### 一键启动（推荐）
 
-```bash
-docker compose up -d
+```powershell
+# 首次运行：初始化 MySQL 3307 + 导入数据 + 启动前后端
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
+
+# 之后每次启动：
+# 1. 确保 MySQL 3307 在运行（setup.ps1 会自动处理）
+# 2. 后端
+cd backend && python app.py
+# 3. 前端（新终端）
+npm run dev
 ```
 
-等待约 30 秒后 MySQL 就绪（端口 3306，密码 `root123`）。
+浏览器打开 http://localhost:5173
 
-### 2. 导入数据
+### MySQL 说明
+
+本项目使用独立 MySQL 实例（端口 **3307**，密码 **123**），不影响系统自带的 MySQL 3306。
+
+数据目录：`C:\Users\86135\datacenter-mysql\data`
+
+### 手动步骤
 
 ```bash
+# 1. 启动 MySQL 3307（若未运行）
+# 见 scripts/setup.ps1
+
+# 2. 导入数据（首次）
 cd backend
 pip install -r requirements.txt
 python import_data.py
-```
 
-### 3. 启动后端 API
-
-```bash
+# 3. 启动后端 API
 python app.py
-# 服务地址 http://127.0.0.1:5000
-```
 
-### 4. 启动前端大屏
-
-```bash
+# 4. 启动前端
+cd ..
 npm install
 npm run dev
-# 浏览器打开 http://localhost:5173
 ```
 
 ### 使用真实 API
